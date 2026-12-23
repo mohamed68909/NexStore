@@ -373,3 +373,6 @@ ProjectImages/
 
 # Local Codex memory runtime and private database
 /.claude-mem/
+
+# Internal project audit reports
+/PROJECT_AUDIT/
