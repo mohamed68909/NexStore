@@ -1,92 +1,116 @@
-<div align="center">
+# 🛒 NexStore — Modern E-Commerce Platform
 
-# TechStore â€” E-Commerce Frontend
+[![Backend](https://img.shields.io/badge/ASP.NET%20Core-9.0%20Web%20API-512BD4?style=for-the-badge&logo=.net)](https://dotnet.microsoft.com/)
+[![Frontend](https://img.shields.io/badge/React-19%20+%20Vite%20+%20Tailwind%204-204BC2?style=for-the-badge&logo=react)](https://react.dev/)
+[![Database](https://img.shields.io/badge/SQL%20Server-2022-CC292B?style=for-the-badge&logo=microsoftsqlserver)](https://www.microsoft.com/sql-server)
+[![Payments](https://img.shields.io/badge/Stripe-Integration-008CDD?style=for-the-badge&logo=stripe)](https://stripe.com)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Visit-6C63FF?style=for-the-badge&logo=github-pages)](https://mohamed68909.github.io/TechStore)
-
-A modern, responsive e-commerce frontend for a tech store â€” built with pure HTML, CSS, and JavaScript. No frameworks, no dependencies.
-
-</div>
+**NexStore** is a full-stack, modern e-commerce platform built with **ASP.NET Core 9.0 Web API** and **React 19 + TypeScript + Vite + Tailwind CSS v4**, following the **NexStore Figma design system** with full Arabic (RTL) and English (LTR) support, JWT + OTP authentication, Stripe checkout, wishlist, verified product reviews, and a seller marketplace center.
 
 ---
 
-## Live Demo
+## 🌟 Key Features
 
-**Visit:** [mohamed68909.github.io/TechStore](https://mohamed68909.github.io/TechStore)
+### 🛍️ Customer Storefront (`NexStore.React`)
+- **Figma-Aligned Design System**: Clean editorial storefront using the `--nx-*` palette, `Cairo` & `Inter` typography, and bilingual RTL/LTR switching.
+- **Catalog & Instant Search**: Category filtering, sorting, pagination, and live search autocomplete.
+- **Cart Drawer & Full Cart**: Persistent shopping cart with real-time item quantities, stock validation, and coupon support.
+- **Checkout & Stripe Payments**: Secure checkout with Stripe integration and order confirmation flow.
+- **Wishlist, Verified Reviews & Order Tracking**: Save favorites, post verified reviews, and track orders from Pending to Completed.
+- **Seller Center**: Dedicated marketplace experience for sellers to manage products and fulfillment.
 
----
-
-## Overview
-
-TechStore is a fully responsive e-commerce UI showcasing modern frontend development skills. Features a clean design with product listings, cart functionality, and smooth user interactions â€” all without any frameworks.
-
----
-
-## Features
-
-- **Responsive Design** â€” Works on desktop, tablet, and mobile
-- **Product Catalog** â€” Grid layout with product cards and filters
-- **Shopping Cart** â€” Add/remove items with quantity management
-- **Search** â€” Real-time product search functionality
-- **Smooth Animations** â€” CSS transitions and hover effects
-- **Modern UI** â€” Clean, professional e-commerce design
-- **Pure Vanilla** â€” Zero dependencies, zero frameworks
+### 🔐 Security & Identity (`NexStore.Api`)
+- **ASP.NET Core Identity + JWT Bearer Auth**: Secure token-based authentication with account lockout protection and rate limiting.
+- **6-Digit Email OTP (MFA)**: Verification codes for registration and login with expiry and attempt limits.
+- **UTC Time Standardization**: Consistent `DateTimeOffset.UtcNow` timestamps across orders, reservations, and notifications.
 
 ---
 
-## Tech Stack
+## 🛠️ Technology Stack
 
-| Technology | Purpose |
-|-----------|---------|
-| HTML5 | Page structure and semantics |
-| CSS3 | Styling, animations, responsive layout |
-| JavaScript (ES6+) | Interactivity and DOM manipulation |
-| CSS Grid + Flexbox | Modern layout system |
+| Layer | Technology |
+| :--- | :--- |
+| **Backend API** | ASP.NET Core 9.0 Web API, JWT Bearer, Rate Limiting |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7 |
+| **ORM / Data Access** | Entity Framework Core 9.0 |
+| **Database** | Microsoft SQL Server (with Full-Text Search index) |
+| **Payments** | Stripe.net SDK |
+| **Testing** | xUnit, Moq, FluentAssertions, EF Core InMemory |
 
 ---
 
-## Getting Started
+## 🏗️ Project Architecture
 
-```bash
-# Clone the repository
-git clone https://github.com/mohamed68909/TechStore.git
-cd TechStore
-
-# Open directly in browser
-start index.html
-
-# Or use Live Server in VS Code
+```text
+NexStore.sln
+├── NexStore.Api/           # ASP.NET Core 9.0 Web API (Controllers, DTOs, Middleware)
+├── NexStore.React/         # React 19 + TypeScript + Vite Storefront (Figma Design)
+├── NexStore.Services/      # Business Logic Layer (Order, Cart, Product, Seller, Wishlist, Reviews, OTP)
+├── NexStore.DataAccess/    # EF Core DbContext, Repositories, Migrations, DemoDataSeeder
+├── NexStore.Entities/      # Domain Entities & ViewModels
+├── NexStore.Utilities/     # Shared Utilities, Constants (SD), EmailSender, StripeData
+└── NexStore.Tests/         # Unit & Integration Tests
 ```
 
 ---
 
-## Project Structure
+## 🚀 Getting Started
 
-```
-TechStore/
-â”œâ”€â”€ index.html          # Main page
-â”œâ”€â”€ css/
-â”‚   â”œâ”€â”€ style.css       # Main styles
-â”‚   â””â”€â”€ responsive.css  # Media queries
-â”œâ”€â”€ js/
-â”‚   â”œâ”€â”€ app.js          # Main logic
-â”‚   â””â”€â”€ cart.js         # Cart functionality
-â””â”€â”€ assets/
-    â””â”€â”€ images/
-```
+### Prerequisites
+- [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [Node.js 20+](https://nodejs.org/)
+- [SQL Server](https://www.microsoft.com/sql-server) (LocalDB or Express)
+- [Stripe Account](https://stripe.com) (for test API keys)
+
+### Installation & Setup
+
+1. **Restore & Build Backend**
+   ```bash
+   dotnet restore NexStore.sln
+   dotnet build NexStore.sln
+   ```
+
+2. **Configure Settings**
+   Update `NexStore.Api/appsettings.json` with your Database Connection String, JWT secret, Stripe Keys, and Email settings:
+   ```json
+   {
+     "ConnectionStrings": {
+       "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=NexStore;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=False"
+     },
+     "Jwt": {
+       "Key": "YOUR_JWT_SECRET_KEY_MUST_BE_32_BYTES_LONG",
+       "Issuer": "NexStoreApi",
+       "Audience": "NexStoreClients"
+     }
+   }
+   ```
+
+3. **Apply Database Migrations**
+   ```bash
+   dotnet ef database update --project NexStore.DataAccess --startup-project NexStore.Api
+   ```
+
+4. **Run the Backend API**
+   ```bash
+   dotnet run --project NexStore.Api
+   ```
+
+5. **Run the React Storefront**
+   ```bash
+   cd NexStore.React
+   npm install
+   npm run dev
+   ```
+
+6. **Run Tests**
+   ```bash
+   dotnet test NexStore.sln
+   ```
 
 ---
 
-## License
+## 📄 License
+This project is open-source and available under the [MIT License](LICENSE).
 
-MIT License â€” see [LICENSE](LICENSE) for details.
-
----
-
-<div align="center">
-  Built by <a href="https://github.com/mohamed68909">Mohamed Ashraf</a>
-</div>
+Developed with ❤️ by **Mohamed Ashraf**
