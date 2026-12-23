@@ -1,0 +1,16 @@
+{
+  "rewrites": [
+    {
+      "source": "/api/:path*",
+      "destination": "https://nexstor.runasp.net/api/:path*"
+    },
+    {
+      "source": "/Images/:path*",
+      "destination": "https://nexstor.runasp.net/Images/:path*"
+    },
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
