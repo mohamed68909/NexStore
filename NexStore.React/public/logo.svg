@@ -1,0 +1,53 @@
+<svg width="190" height="48" viewBox="0 0 190 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="logo-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="logo-cyan-blue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" />
+      <stop offset="60%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1d4ed8" />
+    </linearGradient>
+    <linearGradient id="logo-indigo-violet" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#4f46e5" />
+    </linearGradient>
+    <linearGradient id="logo-core" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#d8f278" />
+      <stop offset="100%" stop-color="#38bdf8" />
+    </linearGradient>
+    <linearGradient id="logo-border" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="rgba(56, 189, 248, 0.4)" />
+      <stop offset="50%" stop-color="rgba(216, 242, 120, 0.2)" />
+      <stop offset="100%" stop-color="rgba(99, 102, 241, 0.2)" />
+    </linearGradient>
+  </defs>
+
+  <!-- Icon Mark -->
+  <rect
+    x="1.5"
+    y="1.5"
+    width="45"
+    height="45"
+    rx="13"
+    fill="url(#logo-bg)"
+    stroke="url(#logo-border)"
+    stroke-width="1.5"
+  />
+
+  <g>
+    <path d="M13 34V14L22 28V34H13Z" fill="url(#logo-cyan-blue)" />
+    <path d="M35 14V34L26 20V14H35Z" fill="url(#logo-indigo-violet)" />
+    <path d="M14 14H22L34 34H26L14 14Z" fill="url(#logo-cyan-blue)" fill-opacity="0.85" />
+    <path d="M24 19L27.5 24L24 29L20.5 24L24 19Z" fill="url(#logo-core)" />
+    <circle cx="24" cy="24" r="1.5" fill="#ffffff" />
+  </g>
+
+  <!-- Typography -->
+  <text x="58" y="32" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-weight="900" font-size="22" letter-spacing="-0.5px">
+    <tspan fill="#0f172a">Nex</tspan>
+    <tspan fill="#2563eb">Store</tspan>
+  </text>
+  <circle cx="162" cy="18" r="3" fill="#d8f278" />
+</svg>

@@ -1,0 +1,250 @@
+@model ShoppingCart
+
+@{
+    ViewData["Title"] = "Product Details";
+}
+
+<style>
+    .product-details-container {
+        padding-top: 3rem;
+        padding-bottom: 5rem;
+    }
+
+    /* ==================== Image Card ==================== */
+    .product-image-card {
+        background-color: #f8fafc;
+        border-radius: 30px;
+        padding: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid #e2e8f0;
+        transition: 0.3s;
+        min-height: 400px;
+    }
+
+    .product-image-card:hover {
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+    }
+
+    .product-image-card img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 15px;
+        filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.1));
+        opacity: 0;
+        transition: opacity 0.6s ease-in-out;
+    }
+
+    .product-image-card img[src] {
+        opacity: 1;
+    }
+
+    /* ==================== Category & Price ==================== */
+    .category-label {
+        background-color: #eff6ff;
+        color: #2563eb;
+        padding: 6px 15px;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.8rem;
+        display: inline-block;
+        margin-bottom: 1rem;
+    }
+
+    .price-main {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #0f172a;
+    }
+
+    .price-old {
+        font-size: 1.2rem;
+        color: #94a3b8;
+        text-decoration: line-through;
+        margin-right: 10px;
+    }
+
+    /* ==================== Quantity Input ==================== */
+    .qty-wrapper {
+        display: flex;
+        align-items: center;
+        background: #f1f5f9;
+        border-radius: 12px;
+        padding: 5px;
+        max-width: 150px;
+    }
+
+    .btn-qty-action {
+        width: 40px;
+        height: 40px;
+        background: white;
+        border: none;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        color: #0f172a;
+        transition: 0.2s;
+    }
+
+    .btn-qty-action:hover {
+        background: #2563eb;
+        color: white;
+    }
+
+    #inputQuantity {
+        border: none;
+        background: transparent;
+        text-align: center;
+        width: 50px;
+        font-weight: 700;
+    }
+
+    /* ==================== Add to Cart Button ==================== */
+    .btn-add-to-cart {
+        background: linear-gradient(to right, #0f172a, #1e293b);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 15px 30px;
+        font-weight: 700;
+        flex-grow: 1;
+        transition: 0.3s;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn-add-to-cart:hover {
+        background: #2563eb;
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(37, 99, 235, 0.2);
+        color: white;
+    }
+
+    .btn-add-to-cart:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+    /* ==================== Trust Badges ==================== */
+    .trust-badges {
+        margin-top: 2rem;
+        display: flex;
+        gap: 20px;
+        color: #64748b;
+        font-size: 0.85rem;
+        flex-wrap: wrap;
+    }
+
+    .trust-badge-item {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+    .trust-badge-item i {
+        color: #2563eb;
+        font-size: 1rem;
+    }
+</style>
+
+<div class="container product-details-container">
+    <form method="post" asp-action="Details">
+        <input hidden asp-for="ProductId" />
+
+        <div class="row gx-lg-5 align-items-center">
+            <!-- Product Image -->
+            <div class="col-md-6 mb-4 mb-md-0">
+                <div class="product-image-card shadow-sm">
+                    <img src="/@Model.Product.Img.TrimStart('/')"
+                         alt="@Model.Product.Name"
+                         loading="lazy"
+                         onload="this.style.opacity='1'" />
+                </div>
+            </div>
+
+            <!-- Product Info -->
+            <div class="col-md-6 text-center text-md-start">
+                <span class="category-label">@Model.Product.Category.Name</span>
+                <h1 class="display-5 fw-bold text-dark mb-3">@Model.Product.Name</h1>
+
+                <!-- Price -->
+                <div class="mb-4">
+                    <span class="price-old">@((Model.Product.Price * 1.2m).ToString("c"))</span>
+                    <span class="price-main">@Model.Product.Price.ToString("c")</span>
+                </div>
+
+                <!-- Stock Status -->
+                <p class="@(Model.Product.StockQuantity == 0 ? "text-danger" : "text-success") mb-3 fw-semibold">
+                    @if (Model.Product.StockQuantity == 0)
+                    {
+                        <i class="bi bi-x-circle me-1"></i><span>Out of stock</span>
+                    }
+                    else
+                    {
+                        <i class="bi bi-check-circle me-1"></i><span>@Model.Product.StockQuantity available</span>
+                    }
+                </p>
+
+                <!-- Description -->
+                <div class="lead text-muted mb-5 lh-lg" style="font-size: 1rem;">
+                    @Html.Raw(Model.Product.Description)
+                </div>
+
+                <!-- Quantity + Add to Cart -->
+                <div class="d-flex flex-column flex-sm-row gap-3">
+                    <div class="qty-wrapper shadow-sm mx-auto mx-md-0">
+                        <button type="button" class="btn-qty-action" onclick="changeQty(-1)">
+                            <i class="bi bi-dash-lg"></i>
+                        </button>
+                        <input class="form-control p-0" id="inputQuantity" asp-for="Count" max="@Model.Product.StockQuantity" readonly />
+                        <button type="button" class="btn-qty-action" onclick="changeQty(1)">
+                            <i class="bi bi-plus-lg"></i>
+                        </button>
+                    </div>
+
+                    <button class="btn btn-add-to-cart shadow" type="submit" @(Model.Product.StockQuantity == 0 ? "disabled" : "")>
+                        <i class="bi-cart-fill me-2"></i>
+                        Add to Cart
+                    </button>
+                </div>
+
+                <!-- Trust Badges -->
+                <div class="trust-badges justify-content-center justify-content-md-start">
+                    <div class="trust-badge-item">
+                        <i class="bi bi-truck"></i>
+                        <span>Fast Shipping</span>
+                    </div>
+                    <div class="trust-badge-item">
+                        <i class="bi bi-shield-check"></i>
+                        <span>2-Year Warranty</span>
+                    </div>
+                    <div class="trust-badge-item">
+                        <i class="bi bi-arrow-repeat"></i>
+                        <span>Free Returns</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <script>
+        function changeQty(amount) {
+            const input = document.getElementById('inputQuantity');
+            let currentVal = parseInt(input.value);
+            if (!isNaN(currentVal)) {
+                let newVal = currentVal + amount;
+                const maxStock = @Model.Product.StockQuantity;
+                if (newVal >= 1 && newVal <= maxStock) {
+                    input.value = newVal;
+                }
+            }
+        }
+    </script>
+}

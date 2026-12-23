@@ -1,35 +1,29 @@
-# 🛒 TechStore - Modern E-Commerce Platform
+# 🛒 NexStore — Modern E-Commerce Platform
 
-[![Framework](https://img.shields.io/badge/ASP.NET%20Core-9.0-512BD4?style=for-the-badge&logo=.net)](https://dotnet.microsoft.com/)
+[![Backend](https://img.shields.io/badge/ASP.NET%20Core-9.0%20Web%20API-512BD4?style=for-the-badge&logo=.net)](https://dotnet.microsoft.com/)
+[![Frontend](https://img.shields.io/badge/React-19%20+%20Vite%20+%20Tailwind%204-204BC2?style=for-the-badge&logo=react)](https://react.dev/)
 [![Database](https://img.shields.io/badge/SQL%20Server-2022-CC292B?style=for-the-badge&logo=microsoftsqlserver)](https://www.microsoft.com/sql-server)
-[![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap)](https://getbootstrap.com/)
 [![Payments](https://img.shields.io/badge/Stripe-Integration-008CDD?style=for-the-badge&logo=stripe)](https://stripe.com)
-[![License](https://img.shields.io/badge/License-MIT-green.style=for-the-badge)](LICENSE)
+[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)](LICENSE)
 
-**TechStore** is a feature-rich, high-performance e-commerce web application built with **ASP.NET Core 9.0 MVC**. Designed with enterprise-grade architecture, seamless payment processing, robust MFA security, and a sleek modern user interface.
+**NexStore** is a full-stack, modern e-commerce platform built with **ASP.NET Core 9.0 Web API** and **React 19 + TypeScript + Vite + Tailwind CSS v4**, following the **NexStore Figma design system** with full Arabic (RTL) and English (LTR) support, JWT + OTP authentication, Stripe checkout, wishlist, verified product reviews, and a seller marketplace center.
 
 ---
 
 ## 🌟 Key Features
 
-### 🛍️ Customer Storefront
-- **Responsive Catalog Browsing**: Dynamic product catalog with category filtering, instant search, and detailed product views.
-- **Persistent Shopping Cart**: Interactive shopping cart with real-time item quantity management.
-- **Secure Multi-step Checkout**: Address validation and seamless order summary before payment.
-- **Stripe Payment Gateway**: Integrated credit/debit card payment processing via Stripe Checkout.
-- **Order Tracking & History**: Real-time order status tracking (Pending → Approved → Processing → Shipped → Completed) with detailed invoice history.
+### 🛍️ Customer Storefront (`NexStore.React`)
+- **Figma-Aligned Design System**: Clean editorial storefront using the `--nx-*` palette, `Cairo` & `Inter` typography, and bilingual RTL/LTR switching.
+- **Catalog & Instant Search**: Category filtering, sorting, pagination, and live search autocomplete.
+- **Cart Drawer & Full Cart**: Persistent shopping cart with real-time item quantities, stock validation, and coupon support.
+- **Checkout & Stripe Payments**: Secure checkout with Stripe integration and order confirmation flow.
+- **Wishlist, Verified Reviews & Order Tracking**: Save favorites, post verified reviews, and track orders from Pending to Completed.
+- **Seller Center**: Dedicated marketplace experience for sellers to manage products and fulfillment.
 
-### 🛡️ Administrative Dashboard
-- **Product & Category Management**: Full CRUD operations with multi-image support, stock tracking, and metadata tagging.
-- **Order Fulfillment Center**: Complete lifecycle control over customer orders with automated status updates.
-- **User & Role Management**: Administrative control over customer accounts, role assignments, and lockouts.
-- **Real-time Analytics**: KPI tracking for total revenue, order count, and active customer growth metrics.
-
-### 🔐 Security & Identity
-- **ASP.NET Core Identity**: Secure password hashing, cookie authentication, and authorization policies.
-- **OTP Verification (MFA)**: Custom 6-digit email OTP system enforcing email verification upon registration.
-- **Social Authentication**: One-click OAuth 2.0 login integration with **Google** and **Facebook**.
-- **UTC Time Standardization**: Globalized time management using `DateTimeOffset.UtcNow` across all operations.
+### 🔐 Security & Identity (`NexStore.Api`)
+- **ASP.NET Core Identity + JWT Bearer Auth**: Secure token-based authentication with account lockout protection and rate limiting.
+- **6-Digit Email OTP (MFA)**: Verification codes for registration and login with expiry and attempt limits.
+- **UTC Time Standardization**: Consistent `DateTimeOffset.UtcNow` timestamps across orders, reservations, and notifications.
 
 ---
 
@@ -37,25 +31,26 @@
 
 | Layer | Technology |
 | :--- | :--- |
-| **Framework** | ASP.NET Core 9.0 (MVC) |
+| **Backend API** | ASP.NET Core 9.0 Web API, JWT Bearer, Rate Limiting |
+| **Frontend** | React 19, TypeScript, Vite 8, Tailwind CSS v4, React Router v7 |
 | **ORM / Data Access** | Entity Framework Core 9.0 |
-| **Database** | Microsoft SQL Server |
-| **Identity & Security** | ASP.NET Core Identity, Custom OTP Service, OAuth 2.0 |
-| **Payment Integration** | Stripe.net SDK |
-| **Frontend Technologies** | Razor Views, Bootstrap 5, JavaScript (ES6+), jQuery |
-| **UI Libraries** | SweetAlert2, DataTables.net, FontAwesome 6, Google Fonts |
+| **Database** | Microsoft SQL Server (with Full-Text Search index) |
+| **Payments** | Stripe.net SDK |
+| **Testing** | xUnit, Moq, FluentAssertions, EF Core InMemory |
 
 ---
 
 ## 🏗️ Project Architecture
 
-```
-TechStore/
-├── TechStore/               # Main MVC Web Application (Views, Controllers, ViewModels)
-├── TechStore.Services/      # Business Logic Layer (Order, Cart, Product, Email, Stripe)
-├── TechStore.DataAccess/    # Data Access Layer (EF Core DbContext, Repositories, Migrations)
-├── TechStore.Entities/      # Domain Entities & DTO Models
-└── TechStore.Utilities/     # Shared Utilities, Constants (SD), Helpers
+```text
+NexStore.sln
+├── NexStore.Api/           # ASP.NET Core 9.0 Web API (Controllers, DTOs, Middleware)
+├── NexStore.React/         # React 19 + TypeScript + Vite Storefront (Figma Design)
+├── NexStore.Services/      # Business Logic Layer (Order, Cart, Product, Seller, Wishlist, Reviews, OTP)
+├── NexStore.DataAccess/    # EF Core DbContext, Repositories, Migrations, DemoDataSeeder
+├── NexStore.Entities/      # Domain Entities & ViewModels
+├── NexStore.Utilities/     # Shared Utilities, Constants (SD), EmailSender, StripeData
+└── NexStore.Tests/         # Unit & Integration Tests
 ```
 
 ---
@@ -64,44 +59,53 @@ TechStore/
 
 ### Prerequisites
 - [.NET 9.0 SDK](https://dotnet.microsoft.com/download/dotnet/9.0)
+- [Node.js 20+](https://nodejs.org/)
 - [SQL Server](https://www.microsoft.com/sql-server) (LocalDB or Express)
 - [Stripe Account](https://stripe.com) (for test API keys)
 
 ### Installation & Setup
 
-1. **Clone the Repository**
+1. **Restore & Build Backend**
    ```bash
-   git clone https://github.com/mohamed68909/TechStore.git
-   cd TechStore
+   dotnet restore NexStore.sln
+   dotnet build NexStore.sln
    ```
 
-2. **Restore Dependencies**
-   ```bash
-   dotnet restore
-   ```
-
-3. **Configure Settings**
-   Update `appsettings.json` in the `TechStore` project with your Database Connection String, Stripe Keys, and Email settings:
+2. **Configure Settings**
+   Update `NexStore.Api/appsettings.json` with your Database Connection String, JWT secret, Stripe Keys, and Email settings:
    ```json
    {
      "ConnectionStrings": {
-       "DefaultConnection": "Server=YOUR_SERVER;Database=TechStoreDb;Trusted_Connection=True;TrustServerCertificate=True;"
+       "DefaultConnection": "Server=(localdb)\\MSSQLLocalDB;Database=NexStore;Trusted_Connection=True;MultipleActiveResultSets=true;TrustServerCertificate=True;Encrypt=False"
      },
-     "Stripe": {
-       "SecretKey": "sk_test_...",
-       "PublishableKey": "pk_test_..."
+     "Jwt": {
+       "Key": "YOUR_JWT_SECRET_KEY_MUST_BE_32_BYTES_LONG",
+       "Issuer": "NexStoreApi",
+       "Audience": "NexStoreClients"
      }
    }
    ```
 
-4. **Apply Database Migrations**
+3. **Apply Database Migrations**
    ```bash
-   dotnet ef database update --project TechStore.DataAccess --startup-project TechStore
+   dotnet ef database update --project NexStore.DataAccess --startup-project NexStore.Api
    ```
 
-5. **Run the Application**
+4. **Run the Backend API**
    ```bash
-   dotnet run --project TechStore
+   dotnet run --project NexStore.Api
+   ```
+
+5. **Run the React Storefront**
+   ```bash
+   cd NexStore.React
+   npm install
+   npm run dev
+   ```
+
+6. **Run Tests**
+   ```bash
+   dotnet test NexStore.sln
    ```
 
 ---

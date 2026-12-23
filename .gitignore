@@ -370,3 +370,6 @@ publish_output*/
 
 # Project demo images (large binary files)
 ProjectImages/
+
+# Local Codex memory runtime and private database
+/.claude-mem/
